@@ -1,0 +1,70 @@
+name: Submit a mod
+description: Propose a mod for HighGround's launcher
+title: "[Mod] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! Read the [rules](https://github.com/Mitoriii/HighGround-mods#rules) first, and try your
+        `.zip` in the launcher (**Mods > Installed > Install a mod from a file**) before sending it.
+  - type: input
+    id: name
+    attributes:
+      label: Mod name
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: New mod or update?
+      options:
+        - A new mod
+        - A new version of a mod already listed
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: The mod
+      description: >
+        Drag the .zip here (up to 25 MB), or give a link to a release of your own GitHub repository. The .zip
+        holds mod.json, preview.jpg or preview.png, and the mod's files.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it does
+      description: What changes in the game, how to see it (which mode, level or character), and which mods it cannot be used with.
+    validations:
+      required: true
+  - type: dropdown
+    id: release
+    attributes:
+      label: Tested with
+      multiple: true
+      options:
+        - The North American release
+        - The PAL release (France)
+        - The PAL release (Europe)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: HighGround version it was tested with
+      placeholder: v0.7.0
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: Everything in the .zip is my own work, or work I have permission to share.
+          required: true
+        - label: The .zip contains none of the game's own files.
+          required: true
+        - label: The .zip contains no programs or scripts.
+          required: true
