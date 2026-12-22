@@ -29,7 +29,8 @@ body:
       label: The mod
       description: >
         Drag the .zip here (up to 25 MB), or give a link to a release of your own GitHub repository. The .zip
-        holds mod.json, preview.jpg or preview.png, and the mod's files.
+        holds mod.json, preview.jpg or preview.png, and the mod's files. The picture is shown in a 16:9 frame:
+        1280 x 720 is recommended (at least 640 x 360), under 2 MB.
     validations:
       required: true
   - type: textarea
@@ -54,7 +55,7 @@ body:
     id: version
     attributes:
       label: HighGround version it was tested with
-      placeholder: v0.7.0
+      placeholder: 0.7.0
     validations:
       required: true
   - type: checkboxes
