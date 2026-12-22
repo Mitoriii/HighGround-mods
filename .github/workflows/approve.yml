@@ -1,0 +1,49 @@
+name: Approve a mod
+
+# Putting the `approved` label on a "Submit a mod" issue adds its .zip to mods.json. Only people with write
+# access to the repository can put a label on an issue.
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: approve
+
+jobs:
+  approve:
+    if: github.event.label.name == 'approved'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ISSUE: ${{ github.event.issue.number }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+      SENDER: ${{ github.event.sender.login }}
+      SENDER_ID: ${{ github.event.sender.id }}
+      RESULT: ${{ runner.temp }}/result.md
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Add the mod to the catalogue
+        run: python3 tools/approve.py
+      - name: Commit and push
+        run: |
+          git config user.name "$SENDER"
+          git config user.email "$SENDER_ID+$SENDER@users.noreply.github.com"
+          git add mods.json mods
+          git commit -m "Approve the mod of issue #$ISSUE"
+          git push
+      - name: Say so on the issue and close it
+        run: |
+          gh issue comment "$ISSUE" --body-file "$RESULT"
+          gh issue close "$ISSUE" --reason completed
+      - name: Say what went wrong
+        if: failure()
+        run: |
+          test -s "$RESULT" || echo "The approval did not finish: see the run of the Approve a mod action." > "$RESULT"
+          gh issue comment "$ISSUE" --body-file "$RESULT"
+          gh issue edit "$ISSUE" --remove-label approved

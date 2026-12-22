@@ -68,8 +68,12 @@ def describe(info, problems):
 
 def read_zip(path):
     """Returns (mod.json's contents, the picture's name in the zip or None, the problems found)."""
+    try:
+        archive = zipfile.ZipFile(path)
+    except (zipfile.BadZipFile, OSError):
+        return None, None, ["it is not a .zip file"]
     problems = []
-    with zipfile.ZipFile(path) as archive:
+    with archive:
         names = [name for name in archive.namelist() if not name.endswith("/")]
         # mod.json at the top, or in the one folder the zip holds.
         prefix = ""

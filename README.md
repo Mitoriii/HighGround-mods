@@ -65,7 +65,13 @@ has been looked at and approved, it is added to this repository and appears in t
 
 ## For the maintainer
 
-Approving a mod, after trying it:
+Approving a mod, after trying it: put the **`approved`** label on its issue. The *Approve a mod* action then
+downloads the `.zip` named under "The mod" (a file attached to the issue, or a release file on github.com),
+checks it as the launcher does, adds it to `mods.json`, pushes, says so on the issue and closes it. If the
+`.zip` is refused, the action says why on the issue and takes the label off. A `.zip` over 25 MB must be a
+release file; it then stays where it is published and only its address and SHA-256 are recorded.
+
+The same by hand, from a `.zip` on your computer:
 
 ```
 python tools/catalogue.py add path/to/the-mod.zip            # or: --featured
