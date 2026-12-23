@@ -7,9 +7,9 @@ Episode III - Revenge of the Sith*. HighGround's launcher reads the list in this
 ## Installing a mod
 
 Start `swrots.exe`, open **Mods**, and press **Install** on the mod you want. The launcher downloads it,
-checks that it is exactly the file that was approved here (its SHA-256), and copies its files into the
-`mods` folder next to the game. **Remove** deletes exactly those files again. Mods take effect the next time
-the game starts.
+checks that it is exactly the file that was approved here (its SHA-256), and installs it in the
+`mods` folder next to the game, in a folder of its own. **Remove** deletes it again, and **Turn off** keeps
+it without the game reading it. Mods take effect the next time the game starts.
 
 A mod that is not listed here can be installed from its `.zip` with **Installed > Install a mod from a
 file**. Nobody has checked such a mod: install only what you trust.
@@ -36,7 +36,9 @@ A mod is a `.zip` (see [`template/`](template)) that holds:
 ```
 
 - `id`: 2 to 48 lowercase letters, digits, `-` or `_`. It names the mod for good: a new version keeps it.
-- `category`: `Gameplay`, `Characters`, `Maps`, `Skins`, `Audio` or `Other`.
+- `category`: `Gameplay`, `Characters`, `Maps`, `Skins`, `Weapons` (hilts, blasters), `Music`, `Audio` (voices
+  and sounds), `Interface` (menus, HUD, fonts) or `Other`. HighGround 0.1.0 lists the three newer ones
+  (`Weapons`, `Music`, `Interface`) under Other.
 - `version`: raise it with every new `.zip`; the launcher then offers **Update**.
 
 How the game reads the `mods` folder, and how to make characters, maps, textures and music, is in
@@ -60,8 +62,8 @@ has been looked at and approved, it is added to this repository and appears in t
 - **It works**, with the current release of HighGround, on both supported releases of the game unless its
   description says otherwise.
 - **An honest description and picture**, in English, suitable for everyone.
-- Two mods cannot change the same file (the launcher will not install both). Say in the description which
-  mods yours cannot be used with.
+- When two mods change the same file, the one higher in the launcher's **Installed** list wins (HighGround
+  0.1.0 installs only one of the two). Say in the description which mods yours overlaps with.
 
 ## For the maintainer
 
@@ -96,7 +98,8 @@ every entry, file and SHA-256. To withdraw a mod, `python tools/catalogue.py rem
 | `download` | The `.zip`: a path in this repository, or an `https://github.com/...` address |
 | `sha256`, `size` | Of the `.zip`; the launcher refuses a download that does not match |
 | `image` | The picture: a path in this repository (`.jpg` or `.png`) |
-| `added` | The date it was approved or last updated, `YYYY-MM-DD` |
+| `added` | The date it was first published here, `YYYY-MM-DD` |
+| `updated` | The date of its newest version, once it has had more than one |
 | `featured` | `true` to list it first |
 
 The launcher only downloads over HTTPS from GitHub (`github.com`, `raw.githubusercontent.com` and GitHub's

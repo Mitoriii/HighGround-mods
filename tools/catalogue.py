@@ -20,7 +20,7 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CATALOGUE = ROOT / "mods.json"
-CATEGORIES = ["Gameplay", "Characters", "Maps", "Skins", "Audio", "Other"]
+CATEGORIES = ["Gameplay", "Characters", "Maps", "Skins", "Weapons", "Music", "Audio", "Interface", "Other"]
 # What the launcher refuses to install: programs and scripts.
 REFUSED = {".exe", ".dll", ".bat", ".cmd", ".com", ".scr", ".pif", ".cpl", ".msi", ".msp", ".ps1", ".psm1", ".vbs",
            ".vbe", ".js", ".jse", ".wsf", ".wsh", ".hta", ".jar", ".lnk", ".url", ".reg", ".sys", ".drv", ".ocx"}
@@ -142,10 +142,17 @@ def add(arguments):
         entry["image"] = f'mods/{info["id"]}/preview{extension}'
     else:
         print("note: the mod has no preview.jpg / preview.png; the launcher will show a plain tile")
-    entry["added"] = datetime.date.today().isoformat()
-    if arguments.featured:
-        entry["featured"] = True
+    # its dates: "added" is the day it was first published and stays; "updated" is the day of its newest version
     catalogue = load()
+    today = datetime.date.today().isoformat()
+    earlier = next((mod for mod in catalogue["mods"] if mod.get("id") == info["id"]), None)
+    entry["added"] = earlier.get("added", today) if earlier else today
+    if earlier and (earlier.get("version") != entry["version"] or earlier.get("sha256") != entry["sha256"]):
+        entry["updated"] = today
+    elif earlier and "updated" in earlier:
+        entry["updated"] = earlier["updated"]
+    if arguments.featured or (earlier and earlier.get("featured")):  # (a new version stays featured)
+        entry["featured"] = True
     catalogue["mods"] = [mod for mod in catalogue["mods"] if mod.get("id") != info["id"]] + [entry]
     save(catalogue)
     print(f'{info["name"]} {info["version"]} is in mods.json ({len(catalogue["mods"])} mods). Commit and push.')
@@ -210,6 +217,8 @@ def check(_arguments):
             found.append(f'"image" names no .png or .jpg in the repository: {image}')
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(mod.get("added", ""))):
             found.append('"added" must be a date, YYYY-MM-DD')
+        if "updated" in mod and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(mod["updated"])):
+            found.append('"updated" must be a date, YYYY-MM-DD')
         problems += [f"{name}: {problem}" for problem in found]
     if problems:
         fail("mods.json has problems:\n  - " + "\n  - ".join(problems))

@@ -23,6 +23,23 @@ body:
         - A new version of a mod already listed
     validations:
       required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: The same one as "category" in the mod's mod.json, which is what the launcher shows.
+      options:
+        - Gameplay
+        - Characters
+        - Maps
+        - Skins
+        - Weapons
+        - Music
+        - Audio
+        - Interface
+        - Other
+    validations:
+      required: true
   - type: textarea
     id: files
     attributes:
@@ -55,7 +72,7 @@ body:
     id: version
     attributes:
       label: HighGround version it was tested with
-      placeholder: 0.7.0
+      placeholder: 0.1.0
     validations:
       required: true
   - type: checkboxes

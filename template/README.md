@@ -1,7 +1,7 @@
 # Mod template
 
 1. Copy `mod.json` and fill it in (`id`: lowercase letters, digits, `-` or `_`; `category`: `Gameplay`,
-   `Characters`, `Maps`, `Skins`, `Audio` or `Other`).
+   `Characters`, `Maps`, `Skins`, `Weapons`, `Music`, `Audio`, `Interface` or `Other`).
 2. Add `preview.jpg` (or `preview.png`): a 16:9 picture of the mod, at least 640 x 360, under 2 MB.
 3. Add your files, in the folders they have in the game's `mods` folder, for example
    `characters\my-fighter.ini` or `maps\my-arena\map.ini`.
