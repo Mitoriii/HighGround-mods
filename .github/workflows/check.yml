@@ -2,6 +2,7 @@ name: Check the catalogue
 
 on:
   push:
+    branches: ['**']
   pull_request:
 
 permissions:
@@ -11,5 +12,10 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # (not actions/checkout: this repository's commit ids are SHA-256, which it cannot fetch)
+      - name: Get the repository
+        run: |
+          git clone --quiet --no-checkout "https://github.com/${{ github.repository }}.git" .
+          git fetch --quiet origin "${{ github.ref }}"
+          git checkout --quiet FETCH_HEAD
       - run: python3 tools/catalogue.py check
