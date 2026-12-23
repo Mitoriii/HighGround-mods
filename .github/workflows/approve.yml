@@ -23,7 +23,7 @@ jobs:
       ISSUE_BODY: ${{ github.event.issue.body }}
       SENDER: ${{ github.event.sender.login }}
       SENDER_ID: ${{ github.event.sender.id }}
-      RESULT: ${{ runner.temp }}/result.md
+      RESULT: /tmp/result.md
     steps:
       # (not actions/checkout: this repository's commit ids are SHA-256, which it cannot fetch)
       - name: Get the repository
