@@ -1,4 +1,18 @@
 {
   "format": 1,
-  "mods": []
+  "mods": [
+    {
+      "id": "jk2-outcast",
+      "name": "Jedi Outcast Pack",
+      "version": "0.3.0",
+      "author": "Mitoriii",
+      "category": "Characters",
+      "description": "Duelists and arenas from Jedi Outcast.",
+      "download": "https://github.com/Mitoriii/HighGround-mods/releases/download/jk2-outcast-0.3.0/jk2-outcast-0.3.0.zip",
+      "sha256": "80d62f68de284c25903742c505c029d0a2f735dc5b2a9de03cc7e9a0ff29ffef",
+      "size": 90229178,
+      "image": "mods/jk2-outcast/preview.png",
+      "added": "2026-12-23"
+    }
+  ]
 }
